@@ -1,0 +1,20 @@
+diff --git a/node_modules/@livestore/adapter-expo/dist/make-sqlite-db.js b/node_modules/@livestore/adapter-expo/dist/make-sqlite-db.js
+index 94c96e9..d7bd4e6 100644
+--- a/node_modules/@livestore/adapter-expo/dist/make-sqlite-db.js
++++ b/node_modules/@livestore/adapter-expo/dist/make-sqlite-db.js
+@@ -111,7 +111,14 @@ const makeSqliteDb_ = ({ db, metadata, }) => {
+                 // console.error('Error closing database', metadata.input, e, dbCount)
+             }
+         },
+-        import: (data) => {
++        import: (source) => {
++            // Patched (SplitSync): LiveStore core calls `dbState.import(emptyDb)` with a SqliteDb
++            // instance when the state DB needs a rebuild (e.g. on first launch). Serialize it first.
++            const data = source instanceof Uint8Array
++                ? source
++                : source !== null && typeof source === 'object' && typeof source.export === 'function'
++                    ? source.export()
++                    : source;
+             if (!(data instanceof Uint8Array)) {
+                 throw new TypeError('importing from an existing database is not yet supported in expo');
+             }

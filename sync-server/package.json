@@ -1,0 +1,17 @@
+{
+  "name": "splitsync-sync-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --ip 0.0.0.0 --port 8787",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@livestore/peer-deps": "0.5.1",
+    "@livestore/sync-cf": "0.5.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "4.20251118.0",
+    "wrangler": "4.42.2"
+  }
+}
